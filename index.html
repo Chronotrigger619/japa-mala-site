@@ -3,38 +3,530 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Japa Mala — Mantra Counter</title>
-<link rel="stylesheet" href="style.css">
+<title>Japa Mala — Mantra Counter · Join the test, free for life</title>
+<meta name="description" content="A beautiful mala counter for every mantra and every tradition. Launching on Google Play at ₹101 — early testers get it free for life.">
+<meta name="theme-color" content="#050911">
+
+<!-- Link previews (WhatsApp, Telegram, Facebook, X). Image URLs must be absolute. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Japa Mala">
+<meta property="og:title" content="Japa Mala — free for life for early testers">
+<meta property="og:description" content="A calm, beautiful mala counter for any mantra. Launching at ₹101 on Google Play — join the test now and never pay.">
+<meta property="og:url" content="https://chronotrigger619.github.io/japa-mala-site/">
+<meta property="og:image" content="https://chronotrigger619.github.io/japa-mala-site/assets/og.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Japa Mala app icon: a mala with Om at its centre">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #050911;
+    --bg-2: #0b1120;
+    --card: #10172a;
+    --line: #232c42;
+    --text: #f3eee4;
+    --muted: #a7a297;
+    --gold: #e9bd5b;
+    --gold-soft: #c99c45;
+    --saffron: #f0a35a;
+    --green: #6fcf97;
+    --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: var(--gold); }
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1rem; }
+  .narrow { max-width: 40rem; margin: 0 auto; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.15; margin: 0; }
+  /* Cormorant defaults to old-style figures, where 1 reads as I and 0 as o. */
+  h1, h2, h3, .offer .was, .offer .now, .step .n, .trust b { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+  h2 { font-size: clamp(1.9rem, 5vw, 2.6rem); text-align: center; }
+  .eyebrow {
+    text-align: center; color: var(--gold); font-size: 0.8rem; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; margin: 0 0 0.6rem;
+  }
+  .lead { color: var(--muted); text-align: center; margin: 0.9rem auto 0; max-width: 34rem; }
+  section { padding: 4.5rem 0; }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3.25rem; padding: 0 1.6rem; border-radius: 999px;
+    font: 600 1rem var(--sans); text-decoration: none; cursor: pointer; text-align: center;
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-gold {
+    color: #1b1406;
+    background: linear-gradient(180deg, var(--gold), var(--gold-soft));
+    box-shadow: 0 8px 30px -8px rgba(233, 189, 91, 0.55);
+  }
+  .btn-gold:hover { filter: brightness(1.06); }
+  .btn-ghost { color: var(--text); border: 1px solid var(--line); background: rgba(255,255,255,0.02); }
+  .btn-ghost:hover { border-color: var(--gold-soft); }
+  .btn-wa { color: #fff; background: #1f8f4e; }
+  .btn-wa:hover { filter: brightness(1.08); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; text-align: center;
+    padding: 3.5rem 0 4rem;
+    background:
+      radial-gradient(60rem 30rem at 50% -8rem, rgba(233, 189, 91, 0.16), transparent 70%),
+      radial-gradient(40rem 24rem at 85% 30%, rgba(240, 163, 90, 0.07), transparent 70%);
+  }
+  .hero .icon {
+    width: 108px; height: 108px; margin: 0 auto; border-radius: 26px;
+    box-shadow: 0 18px 50px -12px rgba(233, 189, 91, 0.45), 0 0 0 1px rgba(233, 189, 91, 0.25);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 0.45rem;
+    margin-top: 1.6rem; padding: 0.4rem 0.95rem; border-radius: 999px;
+    border: 1px solid rgba(233, 189, 91, 0.4); background: rgba(233, 189, 91, 0.08);
+    color: var(--gold); font-size: 0.85rem; font-weight: 600;
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(111, 207, 151, 0.18); }
+  .hero h1 { font-size: clamp(2.6rem, 9vw, 4.4rem); margin-top: 1.1rem; }
+  .hero h1 .gold { color: var(--gold); }
+  .hero .tagline { font-size: clamp(1.05rem, 3.4vw, 1.25rem); color: var(--muted); max-width: 33rem; margin: 1rem auto 0; }
+  .hero .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2rem; }
+  .hero .note { margin-top: 1rem; font-size: 0.85rem; color: var(--muted); }
+
+  .hero-phones {
+    display: flex; justify-content: center; align-items: flex-end; gap: 1rem;
+    margin-top: 3rem;
+  }
+  .phone {
+    width: 13.5rem; border-radius: 1.6rem; overflow: hidden; flex-shrink: 0;
+    border: 1px solid var(--line); background: var(--card);
+    box-shadow: 0 30px 70px -25px rgba(0, 0, 0, 0.9), 0 0 0 6px rgba(255, 255, 255, 0.025);
+  }
+  .phone img { aspect-ratio: 9 / 16; width: 100%; height: auto; object-fit: cover; }
+  .hero-phones .side { width: 11rem; opacity: 0.8; }
+  @media (max-width: 40rem) {
+    .hero-phones .side { display: none; }
+    .hero-phones .phone { width: 15rem; }
+  }
+
+  /* ---------- Offer ---------- */
+  .offer {
+    position: relative; overflow: hidden;
+    border-radius: 1.75rem; padding: 2.5rem 1.5rem; text-align: center;
+    border: 1px solid rgba(233, 189, 91, 0.45);
+    background:
+      radial-gradient(30rem 14rem at 50% 0%, rgba(233, 189, 91, 0.18), transparent 70%),
+      var(--card);
+  }
+  .offer .price { display: flex; justify-content: center; align-items: baseline; gap: 1rem; margin-top: 1.2rem; }
+  .offer .was { font-family: var(--serif); font-size: 2.2rem; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--saffron); text-decoration-thickness: 3px; }
+  .offer .now { font-family: var(--serif); font-size: 3.6rem; font-weight: 700; color: var(--gold); line-height: 1; }
+  .offer h2 { margin-top: 0.4rem; }
+  .offer ul { list-style: none; padding: 0; margin: 1.6rem auto 0; max-width: 26rem; text-align: left; }
+  .offer li { display: flex; gap: 0.7rem; padding: 0.4rem 0; }
+  .offer li::before { content: "✓"; color: var(--green); font-weight: 700; flex-shrink: 0; }
+  .offer .btn { margin-top: 1.8rem; }
+  .offer .fine { margin: 1.2rem auto 0; font-size: 0.85rem; color: var(--muted); max-width: 30rem; }
+
+  /* ---------- Problem ---------- */
+  .quotes { display: grid; gap: 0.8rem; margin-top: 2rem; }
+  .quote {
+    padding: 1rem 1.2rem; border-radius: 1rem; background: var(--bg-2); border: 1px solid var(--line);
+    font-family: var(--serif); font-size: 1.3rem; font-style: italic; color: #d9d3c6;
+  }
+  .answer { text-align: center; margin-top: 2rem; font-size: 1.15rem; }
+  .answer strong { color: var(--gold); }
+
+  /* ---------- Features ---------- */
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .feature { padding: 1.4rem; border-radius: 1.25rem; background: var(--card); border: 1px solid var(--line); }
+  .feature .ico {
+    width: 2.6rem; height: 2.6rem; border-radius: 0.8rem; display: grid; place-items: center;
+    font-size: 1.3rem; margin-bottom: 0.9rem;
+  }
+  .feature h3 { font-size: 1.4rem; }
+  .feature p { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.97rem; }
+  .c1 { background: rgba(233, 189, 91, 0.14); }
+  .c2 { background: rgba(240, 163, 90, 0.14); }
+  .c3 { background: rgba(111, 207, 151, 0.14); }
+  .c4 { background: rgba(120, 160, 240, 0.15); }
+  .c5 { background: rgba(230, 120, 110, 0.14); }
+  .c6 { background: rgba(190, 150, 240, 0.15); }
+
+  /* ---------- Gallery ---------- */
+  .gallery {
+    display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 2.5rem 1rem 1rem; margin: 0 -1rem;
+    scrollbar-width: none;
+  }
+  .gallery::-webkit-scrollbar { display: none; }
+  .gallery figure { margin: 0; scroll-snap-align: center; flex-shrink: 0; width: 13rem; }
+  .gallery figure .phone { width: 100%; }
+  .gallery figcaption { text-align: center; color: var(--muted); font-size: 0.9rem; margin-top: 0.8rem; }
+  @media (min-width: 70rem) { .gallery { justify-content: center; } }
+  .swipe { text-align: center; color: var(--muted); font-size: 0.8rem; }
+  @media (min-width: 70rem) { .swipe { display: none; } }
+
+  /* ---------- Traditions ---------- */
+  .traditions { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; margin-top: 1.6rem; }
+  .traditions span { padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-2); font-size: 0.95rem; }
+  .traditions .h { color: #f2b56b; }
+  .traditions .b { color: #ef9a7a; }
+  .traditions .s { color: #8fb4ee; }
+  .traditions .j { color: #86d3a6; }
+
+  /* ---------- Trust ---------- */
+  .trust { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+  .trust div { text-align: center; padding: 1.4rem 1rem; border-radius: 1.25rem; border: 1px solid var(--line); background: var(--bg-2); }
+  .trust b { display: block; font-family: var(--serif); font-size: 1.5rem; color: var(--gold); }
+  .trust span { color: var(--muted); font-size: 0.93rem; }
+
+  /* ---------- Steps ---------- */
+  .join { background: linear-gradient(180deg, transparent, var(--bg-2) 18%, var(--bg-2) 82%, transparent); }
+  .steps { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1rem; }
+  .step { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.4rem; border-radius: 1.25rem; background: var(--card); border: 1px solid var(--line); }
+  .step .n {
+    width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center;
+    font: 700 1.5rem var(--serif); color: #1b1406;
+    background: linear-gradient(180deg, var(--gold), var(--gold-soft));
+  }
+  .step h3 { font-size: 1.45rem; }
+  .step p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.97rem; }
+  .step p b { color: var(--text); }
+  .step .btn { margin-top: 1rem; min-height: 2.9rem; font-size: 0.95rem; }
+  .step.key { border-color: rgba(233, 189, 91, 0.5); }
+  .tip { margin-top: 1.25rem; padding: 1rem 1.2rem; border-radius: 1rem; border: 1px dashed rgba(233, 189, 91, 0.45); color: var(--muted); font-size: 0.93rem; }
+  .tip strong, .tip b { color: var(--text); }
+
+  /* ---------- FAQ ---------- */
+  details { border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+  details:first-of-type { border-top: 1px solid var(--line); margin-top: 2rem; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--gold); font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--muted); margin: 0.7rem 0 0; }
+
+  /* ---------- Final CTA + footer ---------- */
+  .final { text-align: center; }
+  .final .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; margin-top: 2rem; }
+  footer { border-top: 1px solid var(--line); padding: 2rem 0 6rem; text-align: center; color: var(--muted); font-size: 0.88rem; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; justify-content: center; margin-bottom: 0.9rem; }
+
+  /* Sticky join bar on phones, once the hero has scrolled away */
+  .sticky {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom));
+    background: rgba(5, 9, 17, 0.92); backdrop-filter: blur(10px);
+    border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+    transform: translateY(110%); transition: transform 0.25s ease;
+  }
+  .sticky.show { transform: none; }
+  .sticky p { margin: 0; font-size: 0.85rem; line-height: 1.3; }
+  .sticky p b { color: var(--gold); }
+  .sticky .btn { min-height: 2.75rem; padding: 0 1.2rem; font-size: 0.92rem; flex-shrink: 0; }
+  @media (min-width: 48rem) { .sticky { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .sticky { transition: none; }
+  }
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="om">&#2384;</div>
-    <h1>Japa Mala</h1>
-    <p class="sub">A calm mala counter for any mantra.</p>
-  </header>
 
-  <div class="card">
-    <p>
-      Count your japa bead by bead, or a mala at a time. Keep a separate
-      practice for each mantra, with its own target, mala size, history and
-      streak. Works fully offline; sign in only if you want your practice on
-      more than one device.
+<!-- ======================= HERO ======================= -->
+<header class="hero">
+  <div class="wrap">
+    <img class="icon" src="assets/icon.webp" width="108" height="108" alt="Japa Mala app icon">
+    <div class="pill"><span class="dot"></span> Early testing is open</div>
+    <h1>Your mala,<br><span class="gold">always with you.</span></h1>
+    <p class="tagline">
+      A beautiful, distraction-free japa counter for every mantra and every
+      tradition. Count bead by bead, keep your sankalp, and build a daily
+      practice that lasts.
+    </p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#join">Become a tester, free for life</a>
+      <a class="btn btn-ghost" href="#features">See what it does</a>
+    </div>
+    <p class="note">For Android · Hindi version coming soon</p>
+
+    <div class="hero-phones">
+      <div class="phone side"><img src="assets/2-mantra-library.webp" width="540" height="960" alt="Mantra library screen"></div>
+      <div class="phone"><img src="assets/1-counter.webp" width="540" height="960" alt="The counter: a strand of beads you tap or drag, with repetitions and malas"></div>
+      <div class="phone side"><img src="assets/3-history.webp" width="540" height="960" alt="History screen with streaks and a 30-day view"></div>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= OFFER ======================= -->
+<section style="padding-top: 1rem;">
+  <div class="wrap narrow">
+    <div class="offer">
+      <p class="eyebrow">Early tester offer</p>
+      <h2>Free for life. Seriously.</h2>
+      <div class="price">
+        <span class="was">₹101</span>
+        <span class="now">₹0</span>
+      </div>
+      <p class="lead" style="margin-top: 0.8rem;">
+        Japa Mala will cost ₹101 when it launches on Google Play. Join the test
+        now and it is yours free, forever.
+      </p>
+      <ul>
+        <li>Every feature, unlocked, for life</li>
+        <li>Every future update and new addition included</li>
+        <li>The Hindi version, the moment it arrives</li>
+        <li>Your feedback shapes what gets built next</li>
+      </ul>
+      <a class="btn btn-gold" href="#join">Claim my free copy</a>
+      <p class="fine">Only for people who join during the testing period. When the full version launches, every tester receives a free code to install it.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= PROBLEM ======================= -->
+<section>
+  <div class="wrap narrow">
+    <p class="eyebrow">Sound familiar?</p>
+    <h2>Keep your focus on the mantra, not the count.</h2>
+    <div class="quotes">
+      <div class="quote">“Was that my seventh mala or my eighth?”</div>
+      <div class="quote">“I took a sankalp of 1.25 lakh. How far have I actually come?”</div>
+      <div class="quote">“I missed three days and didn’t even notice.”</div>
+    </div>
+    <p class="answer">
+      Japa Mala keeps the count, the target and the streak, <strong>so your mind can
+      stay with the mantra.</strong>
     </p>
   </div>
+</section>
 
-  <h2>Support</h2>
-  <p>
-    Questions, problems, or anything about your data:
-    <a href="mailto:ashwaynesolutions@gmail.com">ashwaynesolutions@gmail.com</a>
-  </p>
+<!-- ======================= FEATURES ======================= -->
+<section id="features">
+  <div class="wrap">
+    <p class="eyebrow">Made for real practice</p>
+    <h2>Everything a sadhak needs.<br>Nothing that distracts.</h2>
 
-  <div class="nav">
-    <a href="privacy.html">Privacy Policy</a>
-    <a href="delete-account.html">Delete Your Account</a>
+    <div class="features">
+      <div class="feature">
+        <div class="ico c1">📿</div>
+        <h3>Counts like a real mala</h3>
+        <p>Tap the beads, or drag along the strand to run them past your thumb. A soft glow marks every completed mala.</p>
+      </div>
+      <div class="feature">
+        <div class="ico c2">🎯</div>
+        <h3>Keep your sankalp</h3>
+        <p>Set a target, from 108 to 1.25 lakh or anything you choose, and always see the repetitions and malas remaining.</p>
+      </div>
+      <div class="feature">
+        <div class="ico c3">🔥</div>
+        <h3>Streaks and history</h3>
+        <p>A 30-day view shows your consistency at a glance, with your current streak, longest streak and daily totals.</p>
+      </div>
+      <div class="feature">
+        <div class="ico c4">📖</div>
+        <h3>A library of mantras</h3>
+        <p>Start from ready-made mantras, each with a short note on its meaning, or write your own. Keep a separate practice for each.</p>
+      </div>
+      <div class="feature">
+        <div class="ico c5">🔊</div>
+        <h3>Hear the mantra</h3>
+        <p>Listen to natural-voice recitations of Om, Gayatri, Mahamrityunjaya and more before you begin.</p>
+      </div>
+      <div class="feature">
+        <div class="ico c6">🌅</div>
+        <h3>A 14-day journey</h3>
+        <p>A gentle two-week path with small daily steps, to turn good intentions into a habit. Plus a daily reminder, if you want one.</p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <footer>Japa Mala</footer>
+<!-- ======================= GALLERY ======================= -->
+<section style="padding-top: 1rem;">
+  <div class="wrap">
+    <p class="eyebrow">Take a look</p>
+    <h2>Calm by design.</h2>
+    <div class="gallery">
+      <figure><div class="phone"><img src="assets/1-counter.webp" width="540" height="960" alt="Counter screen" loading="lazy"></div><figcaption>Tap or drag to count</figcaption></figure>
+      <figure><div class="phone"><img src="assets/2-mantra-library.webp" width="540" height="960" alt="Mantra library" loading="lazy"></div><figcaption>Choose or write a mantra</figcaption></figure>
+      <figure><div class="phone"><img src="assets/3-history.webp" width="540" height="960" alt="History" loading="lazy"></div><figcaption>See your consistency</figcaption></figure>
+      <figure><div class="phone"><img src="assets/4-sankalp-complete.webp" width="540" height="960" alt="Sankalp complete" loading="lazy"></div><figcaption>Celebrate your sankalp</figcaption></figure>
+      <figure><div class="phone"><img src="assets/5-settings.webp" width="540" height="960" alt="Settings" loading="lazy"></div><figcaption>Reminders, sync and more</figcaption></figure>
+    </div>
+    <p class="swipe">Swipe to see more →</p>
+  </div>
+</section>
+
+<!-- ======================= TRADITIONS + TRUST ======================= -->
+<section>
+  <div class="wrap">
+    <p class="eyebrow">For every path</p>
+    <h2>One app, every tradition.</h2>
+    <p class="lead">Mantras from four traditions, ready to begin. Or bring your own, from your guru, your family or your heart.</p>
+    <div class="traditions">
+      <span class="h">Hindu</span>
+      <span class="b">Buddhist</span>
+      <span class="s">Sikh</span>
+      <span class="j">Jain</span>
+      <span>Your own mantra</span>
+    </div>
+
+    <div class="trust">
+      <div><b>No ads</b><span>Never interrupted, during practice or after.</span></div>
+      <div><b>Works offline</b><span>No internet needed to count, at home or at the temple.</span></div>
+      <div><b>Private</b><span>No account needed. Nothing leaves your phone unless you choose to sign in.</span></div>
+      <div><b>Screen stays on</b><span>Your phone won’t lock in the middle of a long session.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= HOW TO JOIN ======================= -->
+<section id="join" class="join">
+  <div class="wrap narrow">
+    <p class="eyebrow">Takes 2 minutes</p>
+    <h2>How to become a tester</h2>
+    <p class="lead">Do these on your Android phone, in this order.</p>
+
+    <ol class="steps">
+      <li class="step">
+        <div class="n">1</div>
+        <div>
+          <h3>Join the tester group</h3>
+          <p>Tap below, then tap <b>Join group</b>. Use the <b>same Gmail account</b> that your phone’s Play Store uses.</p>
+          <a class="btn btn-gold" href="https://groups.google.com/g/mala-counter-app" target="_blank" rel="noopener">Join the group</a>
+        </div>
+      </li>
+      <li class="step">
+        <div class="n">2</div>
+        <div>
+          <h3>Accept the invitation</h3>
+          <p>Open the testing page and tap <b>Become a tester</b>.</p>
+          <a class="btn btn-gold" href="https://play.google.com/apps/testing/io.github.chronotrigger619.mala" target="_blank" rel="noopener">Open the testing page</a>
+        </div>
+      </li>
+      <li class="step">
+        <div class="n">3</div>
+        <div>
+          <h3>Install from Google Play</h3>
+          <p>On the same page, tap <b>Download it on Google Play</b> and install. If the app doesn’t show up yet, wait a few minutes and try again.</p>
+        </div>
+      </li>
+      <li class="step key">
+        <div class="n">4</div>
+        <div>
+          <h3>Keep it for 14 days</h3>
+          <p>Google needs testers to keep the app installed for 14 days before it can launch for everyone. Please don’t uninstall it. Use it, and tell us what you think.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="tip">
+      <strong>Bring your practice with you:</strong> open <b>Settings</b> in the
+      app and tap <b>Continue with Google</b> once during the test. Your counts,
+      streaks and history are then saved to your account, ready for the full
+      version when it arrives.
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section>
+  <div class="wrap narrow">
+    <p class="eyebrow">Questions</p>
+    <h2>Good to know</h2>
+
+    <details>
+      <summary>Is it really free for life?</summary>
+      <p>Yes. When the full version launches on Google Play at ₹101, every tester receives a free code to install it, with every future update included. Nobody who joined during testing will ever pay.</p>
+    </details>
+    <details>
+      <summary>The testing page says I can’t join.</summary>
+      <p>Join the tester group first (step 1), with the same Gmail account your Play Store uses. If your phone has more than one Google account, switch the Play Store to the one you used for the group.</p>
+    </details>
+    <details>
+      <summary>Is my data safe?</summary>
+      <p>Without signing in, nothing leaves your phone at all. If you sign in, your practice is stored securely only so it can sync to your other devices. It is never sold, never shared and never used for advertising. Read the <a href="privacy.html">privacy policy</a>.</p>
+    </details>
+    <details>
+      <summary>Which phones does it work on?</summary>
+      <p>Android phones running Android 7.0 or newer, which covers almost every phone in use today. iPhone is not available yet.</p>
+    </details>
+    <details>
+      <summary>Will it be in Hindi?</summary>
+      <p>Yes, a Hindi version is coming soon, and testers get it free like everything else.</p>
+    </details>
+    <details>
+      <summary>Do I need internet?</summary>
+      <p>Only to install it. Counting, history, streaks and reminders all work offline.</p>
+    </details>
+    <details>
+      <summary>How do I send feedback or report a problem?</summary>
+      <p>Tap <b>Share feedback</b> in the app’s Settings, or email <a href="mailto:ashwaynesolutions@gmail.com">ashwaynesolutions@gmail.com</a>.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ======================= FINAL CTA ======================= -->
+<section class="final">
+  <div class="wrap narrow">
+    <h2>Begin your practice today.</h2>
+    <p class="lead">Join as a tester, keep it free for life, and help shape Japa Mala.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" href="#join">Become a tester</a>
+      <a class="btn btn-wa" href="https://wa.me/?text=Japa%20Mala%20%E2%80%94%20a%20beautiful%20mala%20counter%20for%20any%20mantra.%20Early%20testers%20get%20it%20free%20for%20life%3A%20https%3A%2F%2Fchronotrigger619.github.io%2Fjapa-mala-site%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="delete-account.html">Delete Your Account</a>
+      <a href="mailto:ashwaynesolutions@gmail.com">Support</a>
+    </nav>
+    Japa Mala · Made with care for everyone who chants
+  </div>
+</footer>
+
+<div class="sticky" id="sticky" aria-hidden="true">
+  <p><b>Free for life</b> for early testers<br>₹101 after launch</p>
+  <a class="btn btn-gold" href="#join" tabindex="-1">Join now</a>
 </div>
+
+<script>
+  // Show the join bar once the hero is out of view, and hide it again over the
+  // steps themselves, where it would only cover the real buttons.
+  (function () {
+    var bar = document.getElementById("sticky");
+    var hero = document.querySelector(".hero");
+    var join = document.getElementById("join");
+    if (!("IntersectionObserver" in window)) return;
+    var heroVisible = true, joinVisible = false;
+    function update() { bar.classList.toggle("show", !heroVisible && !joinVisible); }
+    new IntersectionObserver(function (e) { heroVisible = e[0].isIntersecting; update(); }).observe(hero);
+    new IntersectionObserver(function (e) { joinVisible = e[0].isIntersecting; update(); }).observe(join);
+  })();
+</script>
 </body>
 </html>
